@@ -6,8 +6,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F5FAF0" />
-  <title>Be Happy Everyday - Coming Soon</title>
-  <meta name="description" content="One beautiful message every day to brighten your mood. Coming soon to iOS and Android." />
+  <title>Be Happy Everyday - Daily Quotes App</title>
+  <meta name="description" content="One beautiful message every day to brighten your mood. Now on the App Store and Google Play." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -126,7 +126,7 @@
       margin-bottom: 40px;
     }
 
-    /* ─── COMING SOON STORE BADGES (NON-CLICKABLE) ──────────────── */
+    /* ─── STORE BADGES ──────────────────────────────────────────── */
     .badge-container {
       display: flex;
       flex-direction: column;
@@ -166,10 +166,17 @@
       font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.02em;
-      opacity: 0.7;
-      cursor: default;
+      opacity: 0.85;
+      cursor: pointer;
+      text-decoration: none;
       transition: all 0.3s ease;
       user-select: none;
+    }
+
+    .store-badge:hover {
+      opacity: 1;
+      background: color-mix(in srgb, var(--col) 9%, transparent);
+      border-color: color-mix(in srgb, var(--col) 25%, transparent);
     }
 
     .store-badge svg {
@@ -529,22 +536,22 @@
 
   <!-- HERO -->
   <section id="hero">
-    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Mobile app coming soon</p>
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Now on iOS and Android</p>
     <h1 class="hero-title">Be Happy<br>Everyday</h1>
-    <p class="hero-tagline" data-i18n="hero_tagline">Your daily dose of positivity. Coming soon to iOS and Android.</p>
+    <p class="hero-tagline" data-i18n="hero_tagline">Get your daily dose of positivity right on your phone. Try it free for 7 days.</p>
 
-    <!-- COMING SOON STORE BADGES (STATIC, NOT CLICKABLE) -->
+    <!-- STORE BADGES -->
     <div class="badge-container">
-      <span class="badge-label" data-i18n="waitlist_badge_label">Coming soon to</span>
+      <span class="badge-label" data-i18n="waitlist_badge_label">Download on</span>
       <div class="store-badges">
-        <span class="store-badge">
+        <a class="store-badge" href="https://apps.apple.com/app/id6787756499" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24">
             <path fill="currentColor"
               d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
           </svg>
           App Store
-        </span>
-        <span class="store-badge">
+        </a>
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.kamilmisztal.behappyeveryday" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24">
             <path fill="#EA4335"
               d="M3.18 1.34C2.95 1.57 2.83 1.92 2.83 2.38v19.24c0 .46.12.81.35 1.04l.06.06 10.78-10.78v-.25L3.24 1.28l-.06.06z" />
@@ -554,7 +561,7 @@
             <path fill="#4285F4" d="M17.68 8.45L4.98 1.21C4.24.79 3.58.84 3.18 1.26L14.02 12.1l3.66-3.65z" />
           </svg>
           Google Play
-        </span>
+        </a>
       </div>
     </div>
 
@@ -642,8 +649,8 @@
     // ── i18n ─────────────────────────────────────────────────────────
     const strings = {
       en: {
-        hero_eyebrow: 'Mobile app coming soon',
-        hero_tagline: 'Get your daily dose of positivity right on your phone. Coming soon to iOS and Android.',
+        hero_eyebrow: 'Now on iOS and Android',
+        hero_tagline: 'Get your daily dose of positivity right on your phone. Try it free for 7 days.',
         emoji_hint: 'tap to change emoji',
         themes_label: '8 calming colour themes',
         screens_label: 'A look inside the app',
@@ -660,11 +667,11 @@
         feat4_title: 'Share a thought',
         feat4_desc: 'Instantly generate and export a gorgeous, minimalist graphic to share with friends.',
         footer_legal: 'Terms & Conditions',
-        waitlist_badge_label: 'Coming soon to'
+        waitlist_badge_label: 'Download on'
       },
       pl: {
-        hero_eyebrow: 'Aplikacja wkrótce w sklepach',
-        hero_tagline: 'Odbieraj codzienną dawkę pozytywnej energii na swoim telefonie. Wkrótce na iOS i Android.',
+        hero_eyebrow: 'Już na iOS i Android',
+        hero_tagline: 'Odbieraj codzienną dawkę pozytywnej energii na swoim telefonie. Wypróbuj za darmo przez 7 dni.',
         emoji_hint: 'kliknij, by zmienić emoji',
         themes_label: '8 kojących motywów kolorystycznych',
         screens_label: 'Zajrzyj do aplikacji',
@@ -681,7 +688,7 @@
         feat4_title: 'Udostępnij myśl',
         feat4_desc: 'Wygeneruj jednym kliknięciem piękną, minimalistyczną grafikę gotową do podzielenia się z bliskimi.',
         footer_legal: 'Regulamin',
-        waitlist_badge_label: 'Wkrótce w'
+        waitlist_badge_label: 'Pobierz z'
       }
     };
 
