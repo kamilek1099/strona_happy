@@ -1,11 +1,11 @@
 {
-    "name": "happy",
-    "short_name": "happy",
+    "name": "Be Happy Everyday",
+    "short_name": "Be Happy",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F5FAF0",
+    "theme_color": "#F5FAF0",
+    "description": "One positive quote a day, at the time you choose.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
