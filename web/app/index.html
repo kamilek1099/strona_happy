@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Jeden link do aplikacji: iPhone/iPad → App Store, Android → Google Play, reszta widzi oba przyciski.
+     Źródło w linku: /app?s=ig_bio, /app?s=ig_ad itd. (trafia do utm_medium w Google Play).
+     Plik pisany ręcznie, tool/build_site.py go nie nadpisuje. -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#F5FAF0" />
+  <title>Get Be Happy Everyday</title>
+  <link rel="canonical" href="https://behappyeveryday365.com/" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta property="og:title" content="Be Happy Everyday – one happy message every morning" />
+  <meta property="og:image" content="https://behappyeveryday365.com/og-image.png" />
+  <script>
+    (function () {
+      var APPLE = "https://apps.apple.com/app/id6787756499";
+      var PLAY = "https://play.google.com/store/apps/details?id=com.kamilmisztal.behappyeveryday";
+      var s = (new URLSearchParams(location.search).get("s") || "app_link").replace(/[^\w-]/g, "").slice(0, 40);
+      var play = PLAY + "&referrer=" + encodeURIComponent("utm_source=instagram&utm_medium=" + s);
+      var ua = navigator.userAgent || "";
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var android = /Android/.test(ua);
+      window.__links = { apple: APPLE, play: play };
+      if (ios) location.replace(APPLE);
+      else if (android) location.replace(play);
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 28px; padding: 32px 20px; text-align: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #F5FAF0; color: #6B8B5A;
+    }
+    img { width: 96px; height: 96px; border-radius: 22px; }
+    h1 { font-size: 28px; font-weight: 600; }
+    p { font-size: 17px; opacity: .85; }
+    .stores { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .stores a {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 14px;
+      background: #D8E8D0; color: #4F6B42; font-size: 17px; font-weight: 600; text-decoration: none;
+    }
+    .stores svg { width: 22px; height: 22px; }
+    .home { color: #6B8B5A; font-size: 15px; }
+  </style>
+</head>
+
+<body>
+  <img src="/icons/apple-touch-icon.png" alt="Be Happy Everyday app icon" />
+  <h1>Be Happy Everyday</h1>
+  <p>One happy message, every morning.</p>
+  <div class="stores">
+    <a id="apple" href="https://apps.apple.com/app/id6787756499"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg> App Store</a>
+    <a id="play" href="https://play.google.com/store/apps/details?id=com.kamilmisztal.behappyeveryday"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M3.18 1.34C2.95 1.57 2.83 1.92 2.83 2.38v19.24c0 .46.12.81.35 1.04l.06.06 10.78-10.78v-.25L3.24 1.28l-.06.06z"/><path fill="#FBBC05" d="M17.6 15.6l-3.59-3.6v-.25l3.59-3.59.08.05 4.26 2.42c1.22.69 1.22 1.82 0 2.51L17.6 15.6z"/><path fill="#34A853" d="M17.68 15.55L14.02 11.9 3.18 22.74c.4.42 1.06.47 1.8.05l12.7-7.24"/><path fill="#4285F4" d="M17.68 8.45L4.98 1.21C4.24.79 3.58.84 3.18 1.26L14.02 12.1l3.66-3.65z"/></svg> Google Play</a>
+  </div>
+  <a class="home" href="/">More about the app →</a>
+  <script>
+    if (window.__links) document.getElementById("play").href = window.__links.play;
+  </script>
+</body>
+
+</html>
